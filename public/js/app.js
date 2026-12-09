@@ -487,7 +487,7 @@ $('#btn-shuffle-furniture').addEventListener('click', () => {
   if (!apt || !state.catalogData) return;
   shuffleApartmentFurniture(apt, state.catalogData, Date.now());
   state.selectedId = null;
-  say('ok', () => 'Мебель расставлена в новом случайном порядке (проходы свободны).');
+  say('ok', () => t('furnitureShuffled'));
   render();
 });
 
@@ -499,7 +499,7 @@ $('#btn-toggle-doors').addEventListener('click', () => {
   allDoorsOpen = !allDoorsOpen;
   setAllDoors(apt, allDoorsOpen);
   if (fScene && fScene !== apt) setAllDoors(fScene, allDoorsOpen);
-  say('info', () => (allDoorsOpen ? 'Все двери открыты.' : 'Все двери закрыты.'));
+  say('info', () => t(allDoorsOpen ? 'allDoorsOpen' : 'allDoorsClosed'));
   render();
 });
 
@@ -569,6 +569,19 @@ for (const b of document.querySelectorAll('#selected-card [data-rot]')) {
 }
 $('#btn-find').addEventListener('click', findFreePlace);
 $('#btn-delete').addEventListener('click', deleteSelected);
+
+document.addEventListener('keydown', (evt) => {
+  const tag = evt.target?.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || evt.target?.isContentEditable) return;
+  if (state.selectedId === null || state.selectedId === undefined) return;
+  if (evt.key === 'Delete' || evt.key === 'Backspace') {
+    evt.preventDefault();
+    deleteSelected();
+  } else if (evt.key === 'Escape') {
+    state.selectedId = null;
+    render();
+  }
+});
 
 for (const inp of [$('#viewer-height'), $('#v3-height')]) {
   inp.value = state.viewerHeight;
@@ -703,7 +716,7 @@ function init3D() {
       let isOpen = true;
       if (apt) isOpen = toggleDoor(apt, doorId) ?? isOpen;
       if (fScene && fScene !== apt) isOpen = toggleDoor(fScene, doorId) ?? isOpen;
-      say('info', () => (isOpen ? 'Дверь открыта.' : 'Дверь закрыта.'));
+      say('info', () => t(isOpen ? 'doorOpen' : 'doorClosed'));
       render();
     },
     onFloorChange(nextFloor, via = 'stairs', stairDir = null) {

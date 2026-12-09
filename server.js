@@ -25,6 +25,10 @@ app.post('/api/orders', async (req, res) => {
   if (!name || !phone) {
     return res.status(400).json({ error: 'name and phone required' });
   }
+  const normalizedPhone = String(phone).replace(/[\s()-]+/g, '');
+  if (!/^\+?\d{7,15}$/.test(normalizedPhone)) {
+    return res.status(400).json({ error: 'invalid phone' });
+  }
   const ordersPath = path.join(dir, 'orders.json');
   try {
     let orders = [];

@@ -108,6 +108,13 @@ const dict = {
     bookError: 'Укажите имя и телефон для записи на просмотр.',
     aptSelected: 'Кв. №{num} • {floor} этаж • {rooms}-комн. ({pos}) • {area} м²',
     roomClickHint: 'Нажмите на комнату, чтобы перейти в неё при прогулке.',
+    shuffleFurniture: 'Переставить мебель',
+    toggleDoors: 'Двери: откр./закр.',
+    furnitureShuffled: 'Мебель расставлена в новом случайном порядке (проходы свободны).',
+    allDoorsOpen: 'Все двери открыты.',
+    allDoorsClosed: 'Все двери закрыты.',
+    doorOpen: 'Дверь открыта.',
+    doorClosed: 'Дверь закрыта.',
   },
   uz: {
     title: '«Horizont Palace» TJM — 3D kvartira shourumi',
@@ -216,6 +223,13 @@ const dict = {
     bookError: "Iltimos, ismingiz va telefon raqamingizni kiriting.",
     aptSelected: 'Kv. №{num} • {floor}-qavat • {rooms}-xona ({pos}) • {area} m²',
     roomClickHint: "Sayr qilishda kirish uchun xonani bosing.",
+    shuffleFurniture: 'Mebelni qayta joylashtirish',
+    toggleDoors: 'Eshiklar: och./yop.',
+    furnitureShuffled: "Mebel yangi tasodifiy tartibda joylashtirildi (o'tish joylari bo'sh).",
+    allDoorsOpen: 'Barcha eshiklar ochildi.',
+    allDoorsClosed: 'Barcha eshiklar yopildi.',
+    doorOpen: 'Eshik ochildi.',
+    doorClosed: 'Eshik yopildi.',
   },
 };
 

@@ -1,7 +1,7 @@
 {
   "name": "mebel-planner",
   "version": "0.1.0",
-  "description": "Мебель на заказ: планировщик комнаты",
+  "description": "3D-шоурум новостройки ЖК «Горизонт Палас»: выбор квартиры, 2D-план и 3D-прогулка",
   "type": "module",
   "main": "server.js",
   "scripts": {
