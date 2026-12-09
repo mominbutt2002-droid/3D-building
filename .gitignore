@@ -5,3 +5,4 @@ node_modules/
 .env
 mcp/github/*.exe
 
+.env*
