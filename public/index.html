@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЖК «Горизонт Палас» — 3D-шоурум новостройки</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1 data-i18n="title">ЖК «Горизонт Палас» — 3D-шоурум новостройки</h1>
+      <span id="apt-banner" class="apt-banner"></span>
+    </div>
+    <div class="lang" role="group" aria-label="Язык / Til">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="uz">UZ</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="panel">
+      <section class="card sales-card">
+        <h2 data-i18n="buildingCardTitle">Выбор квартиры (16 этажей)</h2>
+        <div class="floor-row">
+          <label class="floor-select-wrap">
+            <span data-i18n="floorLabel">Этаж</span>
+            <select id="floor-select"></select>
+          </label>
+          <button type="button" id="btn-randomize" class="secondary" data-i18n="randomizeLayout">Другая планировка</button>
+        </div>
+        <div id="floor-map" class="floor-map" aria-label="Схема этажа"></div>
+      </section>
+
+      <section class="card apt-card">
+        <div class="apt-head">
+          <h2 id="apt-title">Кв. №1</h2>
+          <span id="apt-badge" class="badge"></span>
+        </div>
+        <div class="apt-stats">
+          <div><span class="muted" data-i18n="totalArea">Общая площадь</span><strong id="apt-area">—</strong></div>
+          <div><span class="muted" data-i18n="ceilingHeight">Потолки</span><strong id="apt-height">—</strong></div>
+          <div><span class="muted" data-i18n="aptPrice">Стоимость</span><strong id="apt-price" class="price">—</strong></div>
+        </div>
+        <div class="buttons">
+          <button type="button" id="btn-enter-3d" data-i18n="walkApt">Войти в квартиру</button>
+          <button type="button" id="btn-view-tower" class="secondary" data-i18n="viewBuilding3d">3D дома</button>
+        </div>
+        <div class="buttons" style="margin-top:6px;">
+          <button type="button" id="btn-shuffle-furniture" class="secondary">Переставить мебель</button>
+          <button type="button" id="btn-toggle-doors" class="secondary">Двери: откр./закр.</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="aptDetails">Схема помещений</h2>
+        <ul id="room-list" class="room-list"></ul>
+        <p class="muted small-hint" data-i18n="roomClickHint">Нажмите на комнату, чтобы перейти в неё при прогулке.</p>
+      </section>
+
+      <form id="booking-form" class="card" novalidate>
+        <h2 data-i18n="bookingTitle">Записаться на просмотр</h2>
+        <label><span data-i18n="clientName">Ваше имя</span>
+          <input name="name" type="text" required placeholder="Алексей"></label>
+        <label><span data-i18n="clientPhone">Телефон</span>
+          <input name="phone" type="tel" required placeholder="+998 90 123 45 67"></label>
+        <button type="submit" data-i18n="bookSubmit">Отправить заявку</button>
+      </form>
+
+      <details class="card furniture-tools">
+        <summary data-i18n="selected">Выбранный предмет</summary>
+        <div class="tools-body">
+          <label class="viewer-height"><span data-i18n="viewerHeight">Ваш рост, см</span>
+            <input id="viewer-height" type="number" min="100" max="230" step="1"></label>
+          <p id="selected-info" class="muted"></p>
+          <div class="rotate-row">
+            <span class="muted" data-i18n="rotateBy">Повернуть на:</span>
+            <button type="button" data-rot="90" title="R">90°</button>
+            <button type="button" data-rot="180" title="F">180°</button>
+            <button type="button" data-rot="270" title="Shift+R">270°</button>
+          </div>
+          <div class="buttons">
+            <button type="button" id="btn-find" data-i18n="findPlace">Найти место</button>
+            <button type="button" id="btn-delete" class="danger" data-i18n="delete">Удалить</button>
+          </div>
+          <form id="add-form" class="subform" novalidate>
+            <h3 data-i18n="addFurniture">Добавить мебель</h3>
+            <label><span data-i18n="item">Предмет</span>
+              <select name="catalogId" id="catalog-select"></select></label>
+            <div class="row3">
+              <label><span data-i18n="width">Ширина, см</span>
+                <input name="w" type="number" min="1" max="1000" step="1" required></label>
+              <label><span data-i18n="length">Длина, см</span>
+                <input name="l" type="number" min="1" max="1000" step="1" required></label>
+              <label><span data-i18n="height">Высота, см</span>
+                <input name="h" type="number" min="1" max="1000" step="1" required></label>
+            </div>
+            <button type="submit" data-i18n="add">Добавить</button>
+          </form>
+          <ul id="item-list" class="item-list"></ul>
+        </div>
+      </details>
+    </aside>
+
+    <main class="plan">
+      <div class="plan-top">
+        <div id="message" class="message info" role="status" aria-live="polite"></div>
+        <div class="view-switch" role="group" aria-label="Вид">
+          <button type="button" data-view="plan" data-i18n="viewPlan">План</button>
+          <button type="button" data-view="3d">3D</button>
+          <button type="button" data-view="split" data-i18n="viewSplit">План + 3D</button>
+        </div>
+      </div>
+      <div id="views" class="views view-split">
+        <div class="pane pane-plan canvas-wrap"><canvas id="plan"></canvas></div>
+        <div id="view3d" class="pane pane-3d">
+          <div class="v3-bar">
+            <button type="button" id="v3-building" data-i18n="viewBuilding3d">3D дома</button>
+            <button type="button" id="v3-overview" data-i18n="overview">Обзор</button>
+            <button type="button" id="v3-walk" data-i18n="walkApt">Войти в квартиру</button>
+            <span class="v3-group">
+              <span data-i18n="rotateBy">Повернуть на:</span>
+              <button type="button" data-rot="90" title="R">90°</button>
+              <button type="button" data-rot="180" title="F">180°</button>
+              <button type="button" data-rot="270" title="Shift+R">270°</button>
+            </span>
+            <button type="button" id="v3-day"></button>
+            <button type="button" id="v3-lamp"></button>
+            <label class="v3-height"><span data-i18n="viewerHeight">Ваш рост, см</span>
+              <input id="v3-height" type="number" min="100" max="230" step="1"></label>
+            <button type="button" id="v3-full" class="v3-full" data-i18n="fullscreen">Во весь экран</button>
+          </div>
+          <div class="v3-stage">
+            <canvas id="canvas3d" tabindex="0"></canvas>
+            <div id="v3-room-hud" class="v3-room-hud" hidden></div>
+            <div id="v3-floor-nav" class="v3-floor-nav" hidden>
+              <button type="button" id="v3-go-lobby" title="Выйти в общий коридор этажа ко всем 6 квартирам">В холл этажа</button>
+              <button type="button" id="v3-open-lift" title="Открыть панель лифта (паркинг P и этажи 1–16)">Лифт (P–16)</button>
+              <button type="button" id="v3-floor-up" title="Подняться на этаж выше">▲ Этаж +1</button>
+              <button type="button" id="v3-floor-down" title="Спуститься на этаж ниже (до паркинга P)">▼ Этаж −1</button>
+            </div>
+            <div id="v3-elevator" class="v3-elevator" hidden>
+              <div class="elev-title">Лифт — выберите этаж</div>
+              <div id="v3-elevator-grid" class="elev-grid"></div>
+            </div>
+            <div id="v3-toast" class="v3-toast" hidden></div>
+            <div id="v3-prompt" class="v3-prompt" data-i18n="clickToLook" hidden></div>
+            <div id="v3-cross" class="v3-cross" hidden></div>
+            <div id="v3-help" class="v3-help"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hint muted" data-i18n="hint"></p>
+    </main>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

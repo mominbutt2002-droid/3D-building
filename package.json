@@ -1,0 +1,14 @@
+{
+  "name": "mebel-planner",
+  "version": "0.1.0",
+  "description": "Мебель на заказ: планировщик комнаты",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

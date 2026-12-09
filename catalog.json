@@ -1,0 +1,139 @@
+{
+  "rooms": [
+    {
+      "id": "living", "name": { "ru": "Зал (гостиная)", "uz": "Mehmonxona" },
+      "style": { "floor": [0.72, 0.55, 0.38], "wall": [0.93, 0.9, 0.84], "tile": 50 },
+      "base": [
+        { "id": "sofa", "wall": "top", "t": 0.5 },
+        { "id": "coffee-table", "wall": "center" },
+        { "id": "tv-stand", "wall": "bottom", "t": 0.5 },
+        { "id": "armchair", "wall": "left", "t": 0.5 },
+        { "id": "shelf", "wall": "right", "t": 0.3 },
+        { "id": "plant", "wall": "top", "t": 1 }
+      ]
+    },
+    {
+      "id": "bedroom", "name": { "ru": "Спальня", "uz": "Yotoqxona" },
+      "style": { "floor": [0.7, 0.53, 0.37], "wall": [0.9, 0.88, 0.92], "tile": 50 },
+      "base": [
+        { "id": "bed-double", "wall": "top", "t": 0.5 },
+        { "id": "nightstand", "wall": "top", "t": 0.5 },
+        { "id": "nightstand", "wall": "top", "t": 0.5 },
+        { "id": "wardrobe", "wall": "right", "t": 1 },
+        { "id": "dresser", "wall": "bottom", "t": 0.2 }
+      ]
+    },
+    {
+      "id": "kids", "name": { "ru": "Детская", "uz": "Bolalar xonasi" },
+      "style": { "floor": [0.78, 0.66, 0.5], "wall": [0.88, 0.93, 0.86], "tile": 50 },
+      "base": [
+        { "id": "bed-single", "wall": "top", "t": 0 },
+        { "id": "desk", "wall": "bottom", "t": 0.5 },
+        { "id": "chair", "wall": "bottom", "t": 0.5, "rot": 0 },
+        { "id": "wardrobe", "wall": "right", "t": 0 },
+        { "id": "toy-box", "wall": "top", "t": 1 },
+        { "id": "shelf", "wall": "left", "t": 1 }
+      ]
+    },
+    {
+      "id": "kitchen", "name": { "ru": "Кухня", "uz": "Oshxona" },
+      "style": { "floor": [0.83, 0.8, 0.74], "wall": [0.96, 0.92, 0.82], "tile": 30 },
+      "base": [
+        { "id": "fridge", "wall": "top", "t": 0 },
+        { "id": "kitchen-cabinet", "wall": "top", "t": 0.3 },
+        { "id": "sink-unit", "wall": "top", "t": 0.5 },
+        { "id": "stove", "wall": "top", "t": 0.7 },
+        { "id": "kitchen-cabinet", "wall": "top", "t": 1 },
+        { "id": "dining-table", "wall": "center" },
+        { "id": "chair", "wall": "center", "rot": 0 },
+        { "id": "chair", "wall": "center", "rot": 180 }
+      ]
+    },
+    {
+      "id": "bathroom", "name": { "ru": "Ванная", "uz": "Vannaxona" },
+      "style": { "floor": [0.82, 0.86, 0.88], "wall": [0.86, 0.92, 0.95], "tile": 30 },
+      "base": [
+        { "id": "bathtub", "wall": "top", "t": 0 },
+        { "id": "washbasin", "wall": "bottom", "t": 0 },
+        { "id": "washer", "wall": "bottom", "t": 1 },
+        { "id": "bath-cabinet", "wall": "right", "t": 0.5 }
+      ]
+    },
+    {
+      "id": "toilet", "name": { "ru": "Туалет", "uz": "Hojatxona" },
+      "style": { "floor": [0.8, 0.82, 0.84], "wall": [0.88, 0.92, 0.94], "tile": 30 },
+      "base": [
+        { "id": "toilet", "wall": "top", "t": 0.5 },
+        { "id": "small-basin", "wall": "left", "t": 1 },
+        { "id": "bath-cabinet", "wall": "right", "t": 1 }
+      ]
+    },
+    {
+      "id": "hallway", "name": { "ru": "Прихожая", "uz": "Dahliz" },
+      "style": { "floor": [0.6, 0.48, 0.36], "wall": [0.92, 0.88, 0.8], "tile": 50 },
+      "base": [
+        { "id": "wardrobe", "wall": "top", "t": 0 },
+        { "id": "shoe-rack", "wall": "top", "t": 1 },
+        { "id": "bench", "wall": "left", "t": 1 },
+        { "id": "coat-rack", "wall": "right", "t": 1 }
+      ]
+    },
+    {
+      "id": "balcony", "name": { "ru": "Балкон", "uz": "Balkon" },
+      "style": { "floor": [0.74, 0.7, 0.64], "wall": [0.95, 0.94, 0.9], "tile": 30 },
+      "base": [
+        { "id": "armchair", "wall": "top", "t": 0.2 },
+        { "id": "small-table", "wall": "top", "t": 0.5 },
+        { "id": "stool", "wall": "top", "t": 0.75 },
+        { "id": "plant", "wall": "top", "t": 1 },
+        { "id": "shelf", "wall": "left", "t": 1 }
+      ]
+    },
+    {
+      "id": "office", "name": { "ru": "Кабинет", "uz": "Ish xonasi" },
+      "style": { "floor": [0.55, 0.42, 0.3], "wall": [0.9, 0.9, 0.88], "tile": 50 },
+      "base": [
+        { "id": "desk", "wall": "top", "t": 0.5 },
+        { "id": "chair", "wall": "top", "t": 0.5, "rot": 180 },
+        { "id": "shelf", "wall": "left", "t": 0.3 },
+        { "id": "shelf", "wall": "left", "t": 0.7 },
+        { "id": "wardrobe", "wall": "right", "t": 0.5 },
+        { "id": "armchair", "wall": "bottom", "t": 0.2 },
+        { "id": "plant", "wall": "bottom", "t": 1 }
+      ]
+    }
+  ],
+  "items": [
+    { "id": "wardrobe",        "name": { "ru": "Шкаф",                  "uz": "Shkaf" },                 "w": 120, "l": 60,  "h": 220, "rooms": ["bedroom", "kids", "hallway", "living", "office"] },
+    { "id": "bed-double",      "name": { "ru": "Кровать двуспальная",   "uz": "Ikki kishilik karavot" }, "w": 160, "l": 200, "h": 45,  "rooms": ["bedroom"] },
+    { "id": "bed-single",      "name": { "ru": "Кровать односпальная",  "uz": "Bir kishilik karavot" },  "w": 90,  "l": 200, "h": 45,  "rooms": ["bedroom", "kids"] },
+    { "id": "sofa",            "name": { "ru": "Диван",                 "uz": "Divan" },                 "w": 200, "l": 90,  "h": 85,  "rooms": ["living", "office"] },
+    { "id": "armchair",        "name": { "ru": "Кресло",                "uz": "Kreslo" },                "w": 80,  "l": 80,  "h": 90,  "rooms": ["living", "bedroom", "office", "balcony"] },
+    { "id": "coffee-table",    "name": { "ru": "Журнальный столик",     "uz": "Jurnal stolchasi" },      "w": 100, "l": 55,  "h": 45,  "rooms": ["living"] },
+    { "id": "dining-table",    "name": { "ru": "Стол обеденный",        "uz": "Ovqat stoli" },           "w": 120, "l": 75,  "h": 75,  "rooms": ["kitchen", "living"] },
+    { "id": "desk",            "name": { "ru": "Стол письменный",       "uz": "Yozuv stoli" },           "w": 110, "l": 60,  "h": 75,  "rooms": ["office", "kids", "bedroom"] },
+    { "id": "chair",           "name": { "ru": "Стул",                  "uz": "Stul" },                  "w": 45,  "l": 50,  "h": 90,  "rooms": ["kitchen", "living", "office", "kids", "balcony"] },
+    { "id": "stool",           "name": { "ru": "Табурет",               "uz": "Taburet" },               "w": 35,  "l": 35,  "h": 45,  "rooms": ["kitchen", "balcony", "bathroom"] },
+    { "id": "dresser",         "name": { "ru": "Комод",                 "uz": "Komod" },                 "w": 100, "l": 45,  "h": 85,  "rooms": ["bedroom", "living", "kids", "hallway"] },
+    { "id": "nightstand",      "name": { "ru": "Тумба прикроватная",    "uz": "Karavot yoni tumbasi" },  "w": 50,  "l": 40,  "h": 55,  "rooms": ["bedroom", "kids"] },
+    { "id": "tv-stand",        "name": { "ru": "ТВ-тумба",              "uz": "TV tumba" },              "w": 160, "l": 40,  "h": 50,  "rooms": ["living", "bedroom"] },
+    { "id": "shelf",           "name": { "ru": "Стеллаж",               "uz": "Javon" },                 "w": 80,  "l": 30,  "h": 180, "rooms": ["living", "office", "kids", "balcony", "hallway"] },
+    { "id": "toy-box",         "name": { "ru": "Ящик для игрушек",      "uz": "O'yinchoq qutisi" },      "w": 70,  "l": 40,  "h": 45,  "rooms": ["kids"] },
+    { "id": "plant",           "name": { "ru": "Цветок в горшке",       "uz": "Tuvakdagi gul" },         "w": 40,  "l": 40,  "h": 110, "rooms": ["living", "office", "balcony", "hallway"] },
+    { "id": "kitchen-cabinet", "name": { "ru": "Кухонная тумба",        "uz": "Oshxona tumbasi" },       "w": 80,  "l": 60,  "h": 90,  "rooms": ["kitchen"] },
+    { "id": "sink-unit",       "name": { "ru": "Мойка с тумбой",        "uz": "Rakovina tumbasi bilan" }, "w": 80, "l": 60,  "h": 90,  "rooms": ["kitchen"] },
+    { "id": "stove",           "name": { "ru": "Плита",                 "uz": "Gaz plita" },             "w": 60,  "l": 60,  "h": 85,  "rooms": ["kitchen"] },
+    { "id": "fridge",          "name": { "ru": "Холодильник",           "uz": "Muzlatgich" },            "w": 60,  "l": 65,  "h": 185, "rooms": ["kitchen"] },
+    { "id": "washer",          "name": { "ru": "Стиральная машина",     "uz": "Kir yuvish mashinasi" },  "w": 60,  "l": 55,  "h": 85,  "rooms": ["bathroom", "kitchen"] },
+    { "id": "bathtub",         "name": { "ru": "Ванна",                 "uz": "Vanna" },                 "w": 170, "l": 75,  "h": 60,  "rooms": ["bathroom"] },
+    { "id": "shower",          "name": { "ru": "Душевая кабина",        "uz": "Dush kabinasi" },         "w": 90,  "l": 90,  "h": 210, "rooms": ["bathroom"] },
+    { "id": "washbasin",       "name": { "ru": "Раковина с тумбой",     "uz": "Rakovina tumbasi bilan" }, "w": 60, "l": 45,  "h": 85,  "rooms": ["bathroom"] },
+    { "id": "small-basin",     "name": { "ru": "Раковина малая",        "uz": "Kichik rakovina" },       "w": 40,  "l": 30,  "h": 85,  "rooms": ["toilet", "bathroom"] },
+    { "id": "toilet",          "name": { "ru": "Унитаз",                "uz": "Unitaz" },                "w": 37,  "l": 65,  "h": 80,  "rooms": ["toilet", "bathroom"] },
+    { "id": "bath-cabinet",    "name": { "ru": "Пенал для ванной",      "uz": "Vannaxona shkafchasi" },  "w": 40,  "l": 30,  "h": 170, "rooms": ["bathroom", "toilet"] },
+    { "id": "shoe-rack",       "name": { "ru": "Обувница",              "uz": "Poyabzal javoni" },       "w": 80,  "l": 35,  "h": 50,  "rooms": ["hallway"] },
+    { "id": "bench",           "name": { "ru": "Банкетка",              "uz": "Banketka" },              "w": 90,  "l": 40,  "h": 45,  "rooms": ["hallway", "bedroom", "balcony"] },
+    { "id": "coat-rack",       "name": { "ru": "Вешалка напольная",     "uz": "Kiyim ilgich" },          "w": 50,  "l": 50,  "h": 180, "rooms": ["hallway"] },
+    { "id": "small-table",     "name": { "ru": "Столик",                "uz": "Stolcha" },               "w": 60,  "l": 60,  "h": 70,  "rooms": ["balcony", "living", "bedroom"] }
+  ]
+}
